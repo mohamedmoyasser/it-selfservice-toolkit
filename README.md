@@ -58,6 +58,34 @@ Then a plan, then — only with `-Apply` — one Y/N question per step:
 
 Each heavy step is printed before it starts so the user knows it can take 10-30 minutes.
 
+## What it prints
+
+Real output:
+
+```
+PS> .\Start-Toolkit.ps1 -ListModules
+
+== Modules
+  disk-rescue     Free up space: copy the newest Outlook data file to a share folder
+                  Finds PST/OST files on the low disk, copies the newest one to the share folder, verifies the hash. Never deletes anything.
+  slow-machine    The PC is slow: find out why, then fix it step by step [needs admin]
+                  Shows what is eating CPU, RAM and disk, then offers sfc, DISM, chkdsk scan and the right disk optimization for SSD or HDD.
+```
+
+```
+PS> .\Start-Toolkit.ps1 -Run disk-rescue -DryRun
+
+   warn read-only run: nothing will be changed (pass -Apply to let the module act)
+== Disk rescue
+   ok   no fixed drive is below 5 GB free - nothing to do
+```
+
+```
+PS> .\Start-Toolkit.ps1 -SelfTest
+...
+All good: 15 checks passed.
+```
+
 ## Configuration
 
 `config.json` next to the script (copy `config.example.json`). Missing keys fall back to the defaults below.
@@ -79,7 +107,7 @@ Sample paths use `fileserver` and `contoso` style names only. Put your real shar
 
 ## Adding a module
 
-Drop a file anywhere under `modules\` (subfolders are fine). It must define one `$Module` hashtable:
+Drop a file in `modules\`. It must define one `$Module` hashtable:
 
 ```powershell
 $Module = @{
@@ -91,7 +119,7 @@ $Module = @{
 }
 ```
 
-The toolkit loads every `.ps1` under `modules\`, including subfolders, checks it has `Id` and `Action`, lists it, and runs it with `-Config` and `-Apply`. A module that fails to load is reported and skipped; the rest still work.
+The toolkit loads every `modules\*.ps1`, checks it has `Id` and `Action`, lists it, and runs it with `-Config` and `-Apply`. A module that fails to load is reported and skipped; the rest still work.
 
 ## Self-test
 
