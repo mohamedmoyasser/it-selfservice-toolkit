@@ -99,11 +99,12 @@ function Get-ToolkitModules {
     param([string]$ModuleFolder)
     $list = New-Object System.Collections.ArrayList
     if (-not (Test-Path -LiteralPath $ModuleFolder)) { return @() }
-    foreach ($file in (Get-ChildItem -LiteralPath $ModuleFolder -Filter '*.ps1' | Sort-Object Name)) {
+    foreach ($file in (Get-ChildItem -LiteralPath $ModuleFolder -Filter '*.ps1' -Recurse | Sort-Object Name)) {
         $Module = $null
         try { . $file.FullName } catch { Write-Warn2 ('module failed to load: ' + $file.Name + ' - ' + $_.Exception.Message); continue }
         if ($null -eq $Module) { Write-Warn2 ('module has no $Module definition: ' + $file.Name); continue }
         if (-not $Module.Id -or -not $Module.Action) { Write-Warn2 ('module is missing Id or Action: ' + $file.Name); continue }
+        if ($list | Where-Object { $_.Id -eq [string]$Module.Id }) { continue }
         [void]$list.Add([pscustomobject]@{
                 Id          = [string]$Module.Id
                 Title       = [string]$Module.Title
