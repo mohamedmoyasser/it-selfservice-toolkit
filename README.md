@@ -79,7 +79,7 @@ Sample paths use `fileserver` and `contoso` style names only. Put your real shar
 
 ## Adding a module
 
-Drop a file in `modules\`. It must define one `$Module` hashtable:
+Drop a file anywhere under `modules\` (subfolders are fine). It must define one `$Module` hashtable:
 
 ```powershell
 $Module = @{
@@ -91,7 +91,7 @@ $Module = @{
 }
 ```
 
-The toolkit loads every `modules\*.ps1`, checks it has `Id` and `Action`, lists it, and runs it with `-Config` and `-Apply`. A module that fails to load is reported and skipped; the rest still work.
+The toolkit loads every `.ps1` under `modules\`, including subfolders, checks it has `Id` and `Action`, lists it, and runs it with `-Config` and `-Apply`. A module that fails to load is reported and skipped; the rest still work.
 
 ## Self-test
 
