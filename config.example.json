@@ -1,0 +1,11 @@
+{
+  "ShareFolder": "\\\\fileserver\\support-drop",
+  "MinFreeGbToAct": 5,
+  "PstSearchFolders": [],
+  "CopyChunkMb": 64,
+  "MaxTopProcesses": 8,
+  "AllowChkdsk": true,
+  "AllowSfc": true,
+  "AllowDism": true,
+  "AllowDefrag": true
+}
